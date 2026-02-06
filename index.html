@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONFIDENTIAL: Unredacted Epstein Manifests</title>
+    <style>
+        /* Dark Mode Styling */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #d1d1d1;
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a; /* Deep Black */
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #161616; /* Dark Gray Container */
+            padding: 50px;
+            min-height: 100vh;
+            border-left: 1px solid #333;
+            border-right: 1px solid #333;
+        }
+        .confidential-tag {
+            color: #ff4d4d;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        h1 {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-weight: 800;
+        }
+        .meta {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        .article-img {
+            width: 100%;
+            height: 350px;
+            background: #222 url('thumbnail.jpg') center/cover;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+        p { margin-bottom: 25px; font-size: 1.15rem; }
+
+        /* THE TRAP: Invisible layer */
+        #overlay-trigger {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            cursor: pointer;
+        }
+
+        /* Video styling */
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            z-index: 10000;
+            background: black;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay-trigger"></div>
+
+    <video id="rick-video" playsinline>
+        <source src="rickroll.mp4" type="video/mp4">
+    </video>
+
+    <div class="container">
+        <span class="confidential-tag">● Classification: Level 4 Top Secret</span>
+        <h1>The Final Flight Logs: Unredacted Data From Little St. James</h1>
+        
+        <div class="meta">
+            <span>By Investigative Staff</span>
+            <span>|</span>
+            <span>Updated: Feb 6, 2026</span>
+        </div>
+
+        <div class="article-img"></div>
+        
+        <p>Following a three-year legal battle, the unredacted digital forensics from the devices recovered at the Epstein residence have finally been processed. These logs represent the final piece of the puzzle regarding the 2018-2019 period.</p>
+        
+        <p>The following table contains cross-referenced flight IDs and passenger metadata that were previously obscured by grand jury redactions. It appears several high-profile tech executives and international diplomats are named for the first time.</p>
+        
+        <p style="color: #ff4d4d; font-weight: bold;">Click anywhere to decrypt and view the full data table...</p>
+    </div>
+
+    <script>
+        const trigger = document.getElementById('overlay-trigger');
+        const video = document.getElementById('rick-video');
+
+        trigger.addEventListener('click', () => {
+            trigger.style.display = 'none';
+            video.style.display = 'block';
+            video.muted = false;
+            video.volume = 1.0;
+            
+            // Start playing
+            video.play();
+
+            // Force Fullscreen
+            const docElm = document.documentElement;
+            const requestFS = docElm.requestFullscreen || docElm.mozRequestFullScreen || docElm.webkitRequestFullScreen || docElm.msRequestFullscreen;
+            if (requestFS) requestFS.call(docElm);
+        });
+
+        // Block right-click to make it harder to see the code
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
